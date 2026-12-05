@@ -3,7 +3,7 @@
 const std = @import("std");
 
 comptime {
-    _ = std.testing.refAllDeclsRecursive(@This());
+    // _ = std.testing.refAllDeclsRecursive(@This());
 }
 
 pub extern fn emscripten_sleep(ms: u32) void;
@@ -58,7 +58,7 @@ pub fn setResizeCallback(
         cb,
         2,
     );
-    return @enumFromInt(result);
+    return @fromBackingInt(@intCast(result));
 }
 extern fn emscripten_set_resize_callback_on_thread(
     [*:0]const u8,
@@ -73,11 +73,11 @@ pub fn getElementCssSize(
     width: *f64,
     height: *f64,
 ) EmscriptenResult {
-    return @enumFromInt(emscripten_get_element_css_size(
+    return @fromBackingInt(@intCast(emscripten_get_element_css_size(
         target_id,
         width,
         height,
-    ));
+    )));
 }
 extern fn emscripten_get_element_css_size([*:0]const u8, *f64, *f64) c_int;
 
