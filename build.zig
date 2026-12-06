@@ -240,14 +240,26 @@ pub fn emccStep(
     if (options.embed_paths) |embed_paths| {
         for (embed_paths) |path| {
             emcc.addArg("--embed-file");
-            emcc.addFileArg(path.get(b));
+            if (path.virtual_path) |virt| {
+                emcc.addFileArg2(path.src_path, .{
+                    .suffix = b.fmt("@{s}", .{virt}),
+                });
+            } else {
+                emcc.addFileArg(path.src_path);
+            }
         }
     }
 
     if (options.preload_paths) |preload_paths| {
         for (preload_paths) |path| {
             emcc.addArg("--preload-file");
-            emcc.addFileArg(path.get(b));
+            if (path.virtual_path) |virt| {
+                emcc.addFileArg2(path.src_path, .{
+                    .suffix = b.fmt("@{s}", .{virt}),
+                });
+            } else {
+                emcc.addFileArg(path.src_path);
+            }
         }
     }
 
